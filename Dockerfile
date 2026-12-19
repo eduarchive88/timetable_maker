@@ -1,7 +1,9 @@
 FROM node:20-bullseye
 
 # Install Python and essential build tools
-RUN apt-get update && apt-get install -y \
+# Debian 11(bullseye) 지원 종료로 deb.debian.org에서 패키지가 내려가 archive.debian.org로 전환
+RUN sed -i 's|http://deb.debian.org|http://archive.debian.org|g' /etc/apt/sources.list \
+    && apt-get -o Acquire::Check-Valid-Until=false update && apt-get install -y \
     python3 \
     python3-pip \
     python3-venv \
